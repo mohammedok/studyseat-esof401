@@ -37,3 +37,9 @@ In each trial `/health` and `/seats` returned 503 while `/metrics` returned 200.
 ```
 
 New runs produce different IDs. The [experiment](../scripts/experiment.py) saves them locally under `output/evidence`. The report and personal evidence stay outside the public repository.
+
+## Reproduction from a clean checkout
+
+An unauthenticated clone of [revision 9e6a3f7](https://github.com/mohammedok/studyseat-esof401/commit/9e6a3f7) ran in a separate Compose project with unused host ports, its own random password and a new virtual environment. All six services started. All 37 tests passed in 3.91 seconds. The [live stack check](../scripts/verify_stack.py) confirmed readiness, 48 seats, a healthy scrape target, two provisioned dashboards and the same request ID in the HTTP header and Loki. The disposable copy was shut down after verification.
+
+The [delivery viewer](../scripts/delivery_view.py) renders actual GitHub Actions job results in an ignored local file. The failed and corrected branch runs remain linked above. The repository contains no student number or report.

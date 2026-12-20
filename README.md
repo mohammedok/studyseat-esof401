@@ -122,6 +122,13 @@ Invoke-RestMethod http://127.0.0.1:8000/health
 
 Use `docker compose up --build -d --wait` to return to your checkout. The override switches the app image only. Check database schema compatibility before choosing another release. See [GitHub Actions](https://github.com/mohammedok/studyseat-esof401/actions) for the commit and image tag.
 
+To compare the deliberate failure, corrected branch and published release in one table, run the optional local viewer after installing the development dependencies. It retrieves job outcomes from the public GitHub API. You can replace the display label locally.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/delivery_view.py --presenter "ESOF401" 50587768655 50587879587 50587901648
+Start-Process .\output\delivery.html
+```
+
 ## Read the project
 
 - [Architecture walkthrough](docs/Architecture.md) explains which changes contact the server and which stay in the browser.

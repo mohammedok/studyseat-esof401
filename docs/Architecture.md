@@ -25,7 +25,7 @@ flowchart TD
     L -->|"stdout"| T["docker compose logs app"]
     J["Local Python tests"] -->|"127.0.0.1:55432"| E
     I -->|"Scraped every 5 seconds"| P["Prometheus · rules and history"]
-    D -->|"Background readiness probe"| P
+    D -->|"Background readiness probe"| I
     L -->|"Rotating JSON file"| Alloy["Alloy"]
     Alloy -->|"Level and timestamp"| Loki["Loki"]
     P -->|"PromQL"| Grafana["Grafana · local viewer"]

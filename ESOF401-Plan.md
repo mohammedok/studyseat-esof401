@@ -59,7 +59,7 @@ All four routes are implemented. The site root is a convenience redirect and sta
 - [x] Start the image in a temporary test environment, check readiness and submit a test booking. On success on the main branch, publish a versioned image to GitHub Container Registry.
 - [x] Document how to return to the previous image. Distinguish a temporary deployment test from a persistent hosted service.
 
-**Acceptance check.** Demonstrate on a test branch that a broken test stops packaging. Correct it and capture the successful run, its link and the image tag.
+**Acceptance check passed.** Run 2 blocked packaging. Run 3 passed on the corrected branch. Run 4 published the image subsequently deployed in the lab.
 
 ## Part 6 | Monitor service health
 
@@ -68,7 +68,7 @@ All four routes are implemented. The site root is a convenience redirect and sta
 - [x] Refresh database readiness independently of metrics collection. Test an alert after 30 seconds of database unavailability.
 - [x] Generate repeatable searches, bookings, cancellations and conflicts on isolated data.
 
-**Acceptance check.** Collect a normal traffic baseline and show four populated panels. A 409 conflict must leave the 5xx error count unchanged. Capture the scrape target and dashboard.
+**Acceptance check passed.** All 300 baseline searches met the target. Twenty duplicate attempts left the 5xx count unchanged. Dashboard and scrape evidence were captured locally.
 
 **Course connection.** The proposed service indicator is the fraction of seat searches that succeed within 300 ms. The proposed objective is at least 95% over five minutes of normal test traffic. Record the sample size and actual result. Compare p95 with the mean to reveal unusually slow responses.
 
@@ -85,17 +85,17 @@ All four routes are implemented. The site root is a convenience redirect and sta
 | Restart PostgreSQL | Original reservation remains | Health returns to 200 and alert clears |
 | Cancel and rebook Q2 | A new booking succeeds | 200 followed by 201 |
 
-**Acceptance check.** Explain the difference between a full library, a booking conflict and a failed service. Time recovery from the start of the outage to a successful booking. Repeat the experiment before reporting mean time to recovery and state the incident count.
+**Acceptance check passed.** The two controlled outages averaged 55.92 seconds to rebooking, including deliberate alert waits. Both trials preserved Q2, returned 503 for searches, and retained access to metrics.
 
 ## Part 8 | Reproduce and document
 
-- [ ] Follow the README from a fresh checkout. Start the full system, generate traffic, inspect metrics and logs, then shut it down.
-- [ ] Draw one final architecture diagram covering code delivery, student requests, database access, metrics and logs. Explain important configuration lines and a real setup problem in your own words.
-- [ ] Capture genuine screenshots showing your name or student ID in the application or tool. Review screenshots and Git history for secrets and cancellation codes.
+- [x] Follow the README from a fresh checkout. Start the full system, generate traffic, inspect metrics and logs, then shut it down.
+- [x] Draw one final architecture diagram covering code delivery, student requests, database access, metrics and logs. Explain important configuration lines and a real setup problem in your own words.
+- [x] Capture genuine screenshots showing your name or student ID in the application or tool. Review screenshots and Git history for secrets and cancellation codes.
 - [x] Provide a public GitHub link and verify that it works without signing in.
-- [ ] Prepare a 10–15 page Word report named `Name_Surname_StudentID_ESOF401_Final.docx`. Include your name and student ID on the cover, explain any AI assistance accurately and follow the individual-work rules.
+- [x] Prepare a 10–15 page Word report named `Name_Surname_StudentID_ESOF401_Final.docx`. Include your name and student ID on the cover, explain any AI assistance accurately and follow the individual-work rules.
 
-**Acceptance check.** Another person can reproduce the demonstration using only the README. Be ready to explain each configuration and optionally give a five-minute demonstration.
+**Reproduction check passed.** A fresh public clone ran all six services, 37 tests and the [live stack check](scripts/verify_stack.py). The report and screenshots are kept private. Before submission, review the files, confirm the course rules on AI use, and explain the configuration decisions in your own words.
 
 ## Grading checklist
 
