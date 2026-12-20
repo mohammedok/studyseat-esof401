@@ -53,18 +53,20 @@ All four routes are implemented. The site root is a convenience redirect and sta
 
 ## Part 5 | Automate delivery
 
-- [ ] Configure `.github/workflows/ci.yml` to build the Python package, run tests with a temporary database and package the application into a Docker image in that order.
-- [ ] Start the image in a temporary test environment, check readiness and submit a test booking. On success on the main branch, publish a versioned image to GitHub Container Registry.
-- [ ] Document how to return to the previous image. Distinguish a temporary deployment test from a persistent hosted service.
+[Delivery, monitoring and logging results](docs/Verification.md) include the successful release, rejected test, controlled outages and measured timing.
+
+- [x] Configure `.github/workflows/ci.yml` to build the Python package, run tests with a temporary database and package the application into a Docker image in that order.
+- [x] Start the image in a temporary test environment, check readiness and submit a test booking. On success on the main branch, publish a versioned image to GitHub Container Registry.
+- [x] Document how to return to the previous image. Distinguish a temporary deployment test from a persistent hosted service.
 
 **Acceptance check.** Demonstrate on a test branch that a broken test stops packaging. Correct it and capture the successful run, its link and the image tag.
 
 ## Part 6 | Monitor service health
 
-- [ ] Have Prometheus scrape `/metrics` through `prometheus.yml`. Provision Grafana dashboards and data sources from version-controlled files.
-- [ ] Chart student request rate, server error percentage, p95 latency in milliseconds and database readiness. Exclude health and metrics requests from student traffic.
-- [ ] Refresh database readiness independently of metrics collection. Test an alert after 30 seconds of database unavailability.
-- [ ] Generate repeatable searches, bookings, cancellations and conflicts on isolated data.
+- [x] Have Prometheus scrape `/metrics` through `prometheus.yml`. Provision Grafana dashboards and data sources from version-controlled files.
+- [x] Chart student request rate, server error percentage, p95 latency in milliseconds and database readiness. Exclude health and metrics requests from student traffic.
+- [x] Refresh database readiness independently of metrics collection. Test an alert after 30 seconds of database unavailability.
+- [x] Generate repeatable searches, bookings, cancellations and conflicts on isolated data.
 
 **Acceptance check.** Collect a normal traffic baseline and show four populated panels. A 409 conflict must leave the 5xx error count unchanged. Capture the scrape target and dashboard.
 
@@ -72,8 +74,8 @@ All four routes are implemented. The site root is a convenience redirect and sta
 
 ## Part 7 | Diagnose an outage using Loki
 
-- [ ] Send JSON logs to Loki through Grafana Alloy. Search by request ID and filter WARNING and ERROR separately.
-- [ ] In an isolated environment, keep traffic running while stopping and restarting only PostgreSQL. Record evidence for the same time range across the tools.
+- [x] Send JSON logs to Loki through Grafana Alloy. Search by request ID and filter WARNING and ERROR separately.
+- [x] In an isolated environment, keep traffic running while stopping and restarting only PostgreSQL. Record evidence for the same time range across the tools.
 
 | Experiment | Student experience | Expected evidence |
 |---|---|---|
@@ -90,7 +92,7 @@ All four routes are implemented. The site root is a convenience redirect and sta
 - [ ] Follow the README from a fresh checkout. Start the full system, generate traffic, inspect metrics and logs, then shut it down.
 - [ ] Draw one final architecture diagram covering code delivery, student requests, database access, metrics and logs. Explain important configuration lines and a real setup problem in your own words.
 - [ ] Capture genuine screenshots showing your name or student ID in the application or tool. Review screenshots and Git history for secrets and cancellation codes.
-- [ ] Provide a public GitHub link and verify that it works without signing in.
+- [x] Provide a public GitHub link and verify that it works without signing in.
 - [ ] Prepare a 10–15 page Word report named `Name_Surname_StudentID_ESOF401_Final.docx`. Include your name and student ID on the cover, explain any AI assistance accurately and follow the individual-work rules.
 
 **Acceptance check.** Another person can reproduce the demonstration using only the README. Be ready to explain each configuration and optionally give a five-minute demonstration.

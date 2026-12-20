@@ -1,0 +1,4 @@
+# Combine with docker-compose.yml and --no-build to select an existing image.
+services:
+  app:
+    image: ${STUDYSEAT_IMAGE:?Choose a published StudySeat image tag or digest}

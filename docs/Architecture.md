@@ -1,11 +1,15 @@
 # How StudySeat works
 
-Docker Compose runs two services. The browser talks to `app` on the laptop's port 8000. Inside the Compose network the app finds PostgreSQL using the service name `db`. Only PostgreSQL writes to the persistent booking volume.
+Docker Compose runs six services. The browser talks to `app` on the laptop's port 8000. Inside the Compose network the app finds PostgreSQL using the service name `db`. Only PostgreSQL writes to the persistent booking volume. The other four services monitor the application and collect logs.
 
-## Follow one visit
+## From a commit to a request
 
 ```mermaid
 flowchart TD
+    Repo["GitHub push"] --> CI["Actions · build, test, package and verify"]
+    CI -->|"Successful main push"| Registry["GHCR · versioned image"]
+    Registry -->|"Explicit release selection"| B
+    Repo -->|"Local source build"| B
     A["Browser · 127.0.0.1:8000"] -->|"GET /seats or POST /bookings"| B
     subgraph App["app container · Uvicorn on port 8000"]
     B["FastAPI · main.py"]
@@ -20,7 +24,15 @@ flowchart TD
     B -->|"HTML for seats or JSON for bookings"| A
     L -->|"stdout"| T["docker compose logs app"]
     J["Local Python tests"] -->|"127.0.0.1:55432"| E
+    I -->|"Scraped every 5 seconds"| P["Prometheus · rules and history"]
+    D -->|"Background readiness probe"| P
+    L -->|"Rotating JSON file"| Alloy["Alloy"]
+    Alloy -->|"Level and timestamp"| Loki["Loki"]
+    P -->|"PromQL"| Grafana["Grafana · local viewer"]
+    Loki -->|"LogQL"| Grafana
 ```
+
+The workflow tests its image on a temporary GitHub runner. The separate release override lets a local operator run that same image. A push does not update a student's laptop automatically. The [verification record](Verification.md) connects a successful release to a real conflict event.
 
 ## What happens when you start Compose
 
@@ -30,7 +42,7 @@ flowchart TD
 4. Uvicorn listens on `0.0.0.0:8000` inside the container. The published address `127.0.0.1:8000` limits the browser connection to this laptop. Inside `app`, `127.0.0.1` points back to the application container. This is why the database connection uses `db:5432`.
 5. Docker requests `/health` every 15 seconds after startup. FastAPI connects to the database, checks for seeded seats and queries the bookings table. A failed probe can mark the app unhealthy. It does not itself restart a running process. After a temporary database outage the next request opens a fresh connection.
 
-The app runs as user `studyseat` with a read-only filesystem and a temporary `/tmp`. A replacement app container starts with fresh in-memory metrics and logs. A replacement database container reads the existing named volume. [The Part 4 experiment](Part-4-checks.md) tests this distinction with a real booking.
+The app runs as user `studyseat` with a read-only root filesystem, temporary `/tmp` and a writable event volume. Replacing it resets process counters. The PostgreSQL, Prometheus and Loki volumes preserve their own data. [The Part 4 experiment](Part-4-checks.md) checks booking persistence.
 
 ## What happens during a booking
 
@@ -97,9 +109,15 @@ The server issues a public booking reference and a random private code. The data
 | PostgreSQL unreachable | Searches, writes and readiness return HTTP 503. |
 | PostgreSQL down but FastAPI running | `GET /metrics` still returns HTTP 200 from memory. |
 
-The application counts requests and measures response time for the seat and booking routes. It excludes health checks, metrics scrapes and static files. Part 6 will add Prometheus scraping, persistent metric history and Grafana dashboards.
+The application counts requests and measures response time for the seat and booking routes. It excludes health checks, metrics scrapes and static files. A background task checks the database and sleeps five seconds between checks. The endpoint `/metrics` reads memory so a failed SQL connection does not block the scrape.
+
+The [scrape configuration](../monitoring/prometheus.yml) reads the counters, histogram and readiness gauge every five seconds. [Alert rules](../monitoring/alerts.yml) distinguish a failed scrape from an unavailable database. Each condition must persist for 30 seconds. The [health dashboard](../monitoring/grafana/dashboards/overview.json) divides 5xx rates by total student request rates and estimates p95 using histogram buckets. A 409 adds to the denominator only. The five-minute search indicator divides successful searches within 300 ms by all seat searches.
+
+The [monitoring image definitions](../monitoring/Dockerfile) copy each tool's configuration into its own pinned image. This removed a dependency on Windows folder sharing. [Provisioning](../monitoring/grafana/provisioning) sets up both data sources and the dashboard directory on startup.
 
 ## How a request reaches the terminal
+
+Docker captures stdout. A rotating JSON Lines file also feeds [Alloy](../monitoring/config.alloy) through a read-only mount. Alloy uses the original event time, indexes the level and forwards the full event to [Loki](../monitoring/loki.yml). IDs remain searchable in the event body. Loki stores a week of local logs. See [Request investigation](../monitoring/grafana/dashboards/logs.json) for the level and ID filters.
 
 1. The `observe` middleware in [main.py](../studyseat/main.py) starts a timer for each of the four application routes.
 2. A route stores the action and approved session fields on `request.state`. Each simultaneous request has its own state. Successful cancellation details come from the database row that was released.
