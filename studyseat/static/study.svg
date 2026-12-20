@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 186" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffd57e" stop-opacity=".76"/><stop offset="1" stop-color="#fff0c4" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#134b3f"/><stop offset=".62" stop-color="#3b8264"/><stop offset="1" stop-color="#6e9e79"/>
+    </linearGradient>
+    <pattern id="grain" width="7" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".7" fill="#786337" opacity=".12"/>
+    </pattern>
+  </defs>
+  <path fill="#f0f3e8" d="M31 156C10 128 28 96 51 85 72 75 68 38 112 24 177 3 235 41 242 99 245 123 268 136 246 156Z"/>
+  <path fill="url(#grain)" d="M26 144Q5 100 74 82 81 11 185 22L222 113 246 157H26Z"/>
+  <ellipse cx="141" cy="164" rx="122" ry="7" fill="#e7e9dd"/>
+  <path d="M14 156H266m-238 5h214" stroke="#ab8558" stroke-width="2"/>
+  <path fill="url(#light)" d="M135 68 72 154H244L205 65Z"/>
+  <!-- Articulated desk lamp -->
+  <g stroke="#214d40">
+    <path d="M61 147 43 89l79-53m-54 111L51 92l74-50" stroke-width="4"/>
+    <circle cx="47" cy="91" r="8" fill="#477e67" stroke-width="2"/>
+    <circle cx="47" cy="91" r="3" fill="#e8b355"/>
+    <path d="m120 38 32 13" stroke-width="7"/>
+    <rect x="115" y="31" width="14" height="14" rx="7" fill="#e0a34b" stroke-width="2"/>
+    <path d="M32 155v-3q0-8 9-8h45q9 0 9 8v3Z" fill="#215846" stroke-width="2"/>
+    <path d="M37 151h44" stroke="#77a48a" stroke-width="2"/>
+  </g>
+  <g transform="rotate(-16 165 65)">
+    <path d="M154 42v-7q0-6 7-6h9q6 0 6 6v7" fill="#15533e"/>
+    <circle cx="165" cy="72" r="12" fill="#ffcb63"/>
+    <path d="M128 71q4-34 37-34t37 34Z" fill="url(#shade)" stroke="#144f3e" stroke-width="2"/>
+    <path d="M181 46q10 5 12 15" stroke="#9fbc83" stroke-width="3"/>
+    <path d="M126 71h78" stroke="#164e3c" stroke-width="5"/>
+    <path d="M165 88v6m-19-13-5 7m43-7 5 7" stroke="#e6a037" stroke-width="2"/>
+  </g>
+  <!-- Three cloth-bound books and a bookmark -->
+  <path d="M201 137H96c-12 0-12 18 0 18h105Z" fill="#194f42"/>
+  <path d="M199 141H98q-8 5 0 10h101q-3-5 0-10Z" fill="#f8e9c7"/>
+  <path d="M190 146h-60m-22 0h-8" stroke="#ceb78c"/>
+  <path d="M108 120h95a8.5 8.5 0 0 1 0 17h-95Z" fill="#c87642"/>
+  <path d="M111 123h83q6 6 0 11h-83q4-6 0-11" fill="#fff0d0"/>
+  <path d="M182 124h-12v17l6-5 6 5Z" fill="#9c5337"/>
+  <path d="m95 105 92-5 1 18-91 4c-11 0-13-15-2-17Z" fill="#548464"/>
+  <path d="m99 108 85-4q-2 5 1 10l-85 4q-10-5-1-10Z" fill="#ffedc9"/>
+  <path d="m108 113 58-3m-44 19h38" stroke="#ccaf76"/>
+  <path d="m135 98 31-2" stroke="#b3854c" stroke-width="3"/>
+  <!-- Desk plant -->
+  <path d="M234 129q-1-25-20-37m18 36q4-25 20-32m-17 32q7-40-4-54" stroke="#477052" stroke-width="2"/>
+  <path d="M234 94q-20-9-8-30 15 10 8 30Zm-7 14q-25 0-26-25 21 2 26 25Zm14-8q-6-15 10-21 3 13-10 21Z" fill="#65935e"/>
+  <path d="M236 117q22 1 27-23-22 1-27 23Zm-4 6q-19 3-26-13 21-3 26 13Z" fill="#245f4b"/>
+  <path d="m217 125 5 28q12 5 25 0l5-28Z" fill="#ca8154"/>
+  <path d="m221 129 4 22 10 1-2-23Z" fill="#df9b6c"/>
+  <rect x="215" y="121" width="39" height="8" rx="3" fill="#b6663b"/>
+  <path d="M73 36v14m-7-7h14m144-8v10m-5-5h10M23 62v7m-3-3h6" stroke="#d19c43" stroke-width="2.3"/>
+</svg>

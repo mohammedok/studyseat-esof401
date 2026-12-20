@@ -1,0 +1,5 @@
+**
+!*.yml
+!config.alloy
+!grafana/provisioning/*/*.yml
+!grafana/dashboards/*.json

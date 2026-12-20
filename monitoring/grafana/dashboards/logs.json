@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 39,
+  "timezone": "browser",
+  "editable": false,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "tags": [
+    "StudySeat",
+    "ESOF401"
+  ],
+  "templating": {
+    "list": [
+      {
+        "type": "textbox",
+        "name": "presenter",
+        "label": "Demonstrator",
+        "current": {
+          "text": "ESOF401",
+          "value": "ESOF401"
+        },
+        "query": "ESOF401",
+        "options": [
+          {
+            "text": "ESOF401",
+            "value": "ESOF401",
+            "selected": true
+          }
+        ]
+      },
+      {
+        "type": "textbox",
+        "name": "request",
+        "label": "Request ID",
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "query": "",
+        "options": [
+          {
+            "text": "",
+            "value": "",
+            "selected": true
+          }
+        ]
+      },
+      {
+        "name": "level",
+        "type": "custom",
+        "label": "Level",
+        "query": "INFO,WARNING,ERROR",
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": [
+          {
+            "text": "INFO",
+            "value": "INFO"
+          },
+          {
+            "text": "WARNING",
+            "value": "WARNING"
+          },
+          {
+            "text": "ERROR",
+            "value": "ERROR"
+          }
+        ]
+      }
+    ]
+  },
+  "title": "StudySeat  /  Request investigation",
+  "uid": "studyseat-logs",
+  "links": [
+    {
+      "type": "link",
+      "title": "Service health",
+      "url": "/d/studyseat-health",
+      "includeVars": true,
+      "keepTime": true
+    }
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Student activity and database errors",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "studyseat-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 18
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{service_name=\"studyseat\",level=~\"$level\"} |= ${request:doublequote} | json | line_format \"{{.level}}   {{.status}}   {{.action}}   {{.method}} {{.route}}   {{.seat}}   {{.duration_ms}} ms    request {{.request_id}}\"",
+          "maxLines": 200,
+          "queryType": "range"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending",
+        "enableLogDetails": true,
+        "showLabels": false
+      }
+    }
+  ]
+}

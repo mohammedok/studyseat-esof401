@@ -1,0 +1,9 @@
+# Only send runtime source and dependencies to the builder.
+**
+!requirements.txt
+!studyseat/*.py
+!studyseat/schema.sql
+!studyseat/templates/*.html
+!studyseat/static/*.css
+!studyseat/static/*.js
+!studyseat/static/*.svg

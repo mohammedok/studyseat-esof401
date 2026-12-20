@@ -1,0 +1,28 @@
+loki.source.file "requests" {
+  targets = [{
+    __path__     = "/var/log/studyseat/requests.jsonl",
+    service_name = "studyseat",
+  }]
+  forward_to = [loki.process.requests.receiver]
+}
+
+loki.process "requests" {
+  stage.json {
+    expressions = { level = "level", timestamp = "timestamp" }
+  }
+  stage.timestamp {
+    source = "timestamp"
+    format = "RFC3339Nano"
+  }
+  // Keep request IDs in the JSON body. Each log level has a bounded stream.
+  stage.labels {
+    values = { level = "" }
+  }
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

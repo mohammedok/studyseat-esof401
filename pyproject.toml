@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "studyseat"
+version = "1.0.0"
+description = "University library study seat reservations"
+requires-python = ">=3.13"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["studyseat"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.package-data]
+studyseat = ["schema.sql", "static/*", "templates/*.html"]

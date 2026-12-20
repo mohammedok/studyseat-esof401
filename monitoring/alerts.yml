@@ -1,0 +1,18 @@
+groups:
+  - name: studyseat
+    rules:
+      - alert: StudySeatDatabaseUnavailable
+        expr: studyseat_database_ready{job="studyseat"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: StudySeat cannot read its booking database
+          description: Check the db service and look up database_unavailable events in Loki.
+      - alert: StudySeatScrapeFailed
+        expr: up{job="studyseat"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: Prometheus cannot collect StudySeat metrics

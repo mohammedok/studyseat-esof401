@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <defs>
+    <g id="leaf">
+      <path d="M22 23Q9 10 20 1Q30 10 22 23" fill="currentColor"/>
+      <path d="M22 22Q26 9 20 1Z" fill="#113c29" opacity=".24"/>
+      <path d="M22 21 20 5" stroke="#ecf4b7" stroke-width=".6" opacity=".7"/>
+    </g>
+  </defs>
+  <circle cx="22" cy="22" r="16" fill="#635444" stroke="#c4ab86" stroke-width="3"/>
+  <use href="#leaf" color="#4a774f"/>
+  <use href="#leaf" transform="rotate(49 22 22)" color="#749856"/>
+  <use href="#leaf" transform="rotate(93 22 22)" color="#507d4c"/>
+  <use href="#leaf" transform="rotate(139 22 22)" color="#88a660"/>
+  <use href="#leaf" transform="rotate(178 22 22)" color="#508250"/>
+  <use href="#leaf" transform="rotate(222 22 22)" color="#759b5a"/>
+  <use href="#leaf" transform="rotate(265 22 22)" color="#426941"/>
+  <use href="#leaf" transform="rotate(310 22 22)" color="#8fae61"/>
+  <g transform="translate(7 7) scale(.68)">
+    <use href="#leaf" transform="rotate(24 22 22)" color="#aac372"/>
+    <use href="#leaf" transform="rotate(116 22 22)" color="#93b156"/>
+    <use href="#leaf" transform="rotate(204 22 22)" color="#538948"/>
+    <use href="#leaf" transform="rotate(287 22 22)" color="#b1c974"/>
+  </g>
+</svg>

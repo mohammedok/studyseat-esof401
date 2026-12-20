@@ -1,0 +1,106 @@
+name: studyseat
+
+x-database: &database
+  POSTGRES_DB: ${POSTGRES_DB:-studyseat}
+  POSTGRES_USER: ${POSTGRES_USER:-studyseat}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env or run python -m studyseat.setup_db --env-only}
+
+services:
+  app:
+    build: .
+    environment:
+      <<: *database
+      DB_HOST: db
+      DB_PORT: "5432"
+      STUDYSEAT_LOG_FILE: /var/log/studyseat/requests.jsonl
+    volumes:
+      - events:/var/log/studyseat
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  db:
+    image: postgres:17-alpine
+    environment: *database
+    ports:
+      - "127.0.0.1:${DB_PORT:-55432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  prometheus:
+    build:
+      context: ./monitoring
+      target: prometheus
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - metrics:/prometheus
+    restart: unless-stopped
+
+  loki:
+    build:
+      context: ./monitoring
+      target: loki
+    command: ["-config.file=/etc/loki/studyseat.yml"]
+    ports:
+      - "127.0.0.1:${LOKI_PORT:-3100}:3100"
+    volumes:
+      - logs:/loki
+    restart: unless-stopped
+
+  alloy:
+    build:
+      context: ./monitoring
+      target: alloy
+    command: ["run", "--storage.path=/var/lib/alloy/data", "/etc/alloy/config.alloy"]
+    depends_on:
+      app:
+        condition: service_healthy
+      loki:
+        condition: service_started
+    volumes:
+      - events:/var/log/studyseat:ro
+      - positions:/var/lib/alloy/data
+    restart: unless-stopped
+
+  grafana:
+    # Grafana 13.4.0, local read-only demonstration
+    build:
+      context: ./monitoring
+      target: grafana
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/studyseat/overview.json
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - grafana:/var/lib/grafana
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  events:
+  logs:
+  metrics:
+  positions:
+  grafana:

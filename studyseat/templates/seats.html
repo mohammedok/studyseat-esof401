@@ -1,0 +1,195 @@
+{% from "icons.html" import icon %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Find your seat · StudySeat</title>
+  <link rel="icon" href="/static/logo.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/seats.js"></script>
+  <script defer src="/static/bookings.js"></script>
+</head>
+<body>
+  <header><div class="shell topbar">
+    <a class="brand" href="/seats"><img src="/static/logo.svg" alt="" width="39" height="39">StudySeat</a>
+    <div class="actions">
+      <button class="plain" id="guide-open">{{ icon("help",18) }}How it works</button>
+      <button class="cancel-open" id="cancel-open">{{ icon("ticket",18) }}Cancel booking</button>
+    </div>
+  </div></header>
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <h1>Find your seat</h1>
+        <p class="location">{{ icon("pin",17) }}İstanbul Nişantaşı University Library</p>
+      </div>
+      <div class="views" role="group" aria-label="Seat layout">
+        <button data-view="map" aria-pressed="true">{{ icon("map",17) }}Map</button>
+        <button data-view="list" aria-pressed="false">{{ icon("list",18) }}List</button>
+      </div>
+    </div>
+    <form id="filters" action="/seats" method="get">
+      <label class="field">
+        {{ icon("calendar",21) }}
+        <span>Study date</span>
+        <select name="day" id="day">
+          {% for d in days %}
+            <option value="{{ d.isoformat() }}" {% if d == day %}selected{% endif %}>{{ 'Today' if d == today else ('Tomorrow' if (d - today).days == 1 else d.strftime('%a')) }}, {{ d.strftime('%b') }} {{ d.day }}</option>
+          {% endfor %}
+        </select>{{ icon("down",16) }}
+      </label>
+      <label class="field">
+        {{ icon("clock",21) }}
+        <span>Time slot</span>
+        <select name="start" id="start">
+          {% for hour in times %}
+            <option value="{{ hour }}" {% if hour == start %}selected{% endif %}>{{ '%02d:00 – %02d:00' | format(hour,hour+2) }}</option>
+          {% endfor %}
+        </select>{{ icon("down",16) }}
+      </label>
+      <label class="field">
+        {{ icon("grid",20) }}
+        <span>Study area</span>
+        <select name="area" id="area">
+          <option value="">All areas</option>
+          {% for key, name in areas.items() %}
+            <option value="{{ key }}" {% if area == key %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>{{ icon("down",16) }}
+      </label>
+      <label class="power-filter">{{ icon("plug",21) }}Power outlet<input id="power" type="checkbox" role="switch" name="power" value="true" {% if power %}checked{% endif %}></label>
+    </form>
+    {% if adjusted %}<p class="notice" role="status">That date or time is unavailable. Showing the next valid session.</p>{% endif %}
+    <noscript>Enable JavaScript to select, reserve and cancel seats.</noscript>
+    <div class="workspace">
+      <section class="panel floor" aria-label="Library seats">
+        <div class="map-heading">
+          <strong id="count" role="status"></strong>
+          <div class="legend">
+            <span><i class="key free"></i>Available</span>
+            <span><i class="key busy"></i>Booked</span>
+            <span><i class="key picked"></i>Selected</span>
+            <span>{{ icon("power",14) }}Outlet</span>
+          </div>
+        </div>
+        <div id="layout" class="map-mode">
+          <div class="back-wall decor" aria-hidden="true">
+            <i class="plant"></i><i class="books"></i><i class="books"></i><i class="books"></i><i class="plant"></i>
+          </div>
+          <div class="zones">
+          {% for key, seats in layout.items() %}
+            <section class="zone" data-area="{{ key }}" aria-labelledby="zone-{{ key }}">
+              <h2 id="zone-{{ key }}">{{ icon({"Q":"headphones","M":"book","T":"people"}[key],17) }}{{ areas[key] }}</h2>
+              <div class="tables">
+                {% for table in seats | batch(8) %}
+                <div class="desk">
+                  {% for seat in table %}
+                    {% if loop.index == 5 %}<div class="tabletop decor" aria-hidden="true"><i></i></div>{% endif %}
+                    <button class="seat {{ 'free' if seat.available else 'busy' }}" type="button"
+                        data-code="{{ seat.code }}" data-outlet="{{ 'yes' if seat.outlet else 'no' }}"
+                        aria-label="{{ seat.code }}, {{ areas[key] }}, {{ 'available' if seat.available else 'booked' }}, {{ 'power outlet' if seat.outlet else 'no outlet' }}"
+                        {% if seat.available %}aria-pressed="false"{% else %}disabled{% endif %}>
+                      <span>{{ seat.code }}</span>
+                      {% if seat.outlet %}{{ icon("power",13) }}{% endif %}
+                      <span class="list-status">{{ 'Available' if seat.available else 'Booked' }}</span>
+                    </button>
+                  {% endfor %}
+                </div>
+                {% endfor %}
+              </div>
+            </section>
+          {% endfor %}
+          </div>
+          <div class="entrance decor" aria-hidden="true">
+            <i class="books"></i><span>{{ icon("arrow",16) }}Entrance</span><i class="books"></i>
+          </div>
+        </div>
+      </section>
+      <aside class="panel summary" aria-labelledby="summary-title">
+        <div class="summary-header">
+          <h2 id="summary-title">Your selection</h2>
+          <button class="plain" id="clear" hidden>Clear</button>
+        </div>
+        <div class="summary-body" aria-live="polite">
+          <img class="illustration" src="/static/study.svg" alt="" width="250" height="168">
+          <h3 id="choice-title">No seat selected</h3>
+          <p id="description">Choose an available seat on the map or let us suggest one.</p>
+          <div id="details" hidden>
+            <p>{{ icon("calendar",17) }}{{ day.strftime('%a, %b') }} {{ day.day }}, {{ day.year }}</p>
+            <p>{{ icon("clock",17) }}{{ '%02d:00 – %02d:00' | format(start,start+2) }} · Istanbul</p>
+            <p>{{ icon("plug",17) }}<span id="amenity"></span></p>
+          </div>
+        </div>
+        <div class="summary-end">
+          <button id="suggest" class="primary">{{ icon("sparkles",19) }}Suggest a seat</button>
+          <button id="review" class="primary" hidden>{{ icon("chair",19) }}Review booking</button>
+          <button id="reset" class="primary" hidden>Clear filters</button>
+          <button id="change-time" class="primary" hidden>Change session</button>
+        </div>
+      </aside>
+    </div>
+    <footer>{{ icon("info",16) }}<span>All times are local to Istanbul. Your seat is reserved once you receive a booking reference.</span></footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog">
+      <button class="close" aria-label="Close guide">{{ icon("close") }}</button>
+      <h2 id="guide-title">How it works</h2>
+      <ol>
+        <li>Choose a date and a two-hour study session. Times use Istanbul’s local clock.</li>
+        <li>Filter by study area or switch on Power outlet. A lightning bolt marks seats with a socket.</li>
+        <li>Select a green seat, or use Suggest a seat for a match. Switch to List for written availability.</li>
+      </ol>
+      <p>Review and confirm your booking. Save the reference and private code before closing the confirmation. You’ll need both to cancel before your session starts.</p>
+      <button class="primary">Got it</button>
+    </form>
+  </dialog>
+  <dialog id="booking" aria-labelledby="booking-title">
+    <button class="close" aria-label="Close booking">{{ icon("close") }}</button>
+    <div class="dialog-mark">{{ icon("ticket",24) }}</div>
+    <h2 id="booking-title" aria-live="polite">Review booking</h2>
+    <div class="ticket">
+      <strong id="ticket-seat"></strong>
+      <div id="ticket-details"></div>
+    </div>
+    <p id="booking-note"></p>
+    <div id="credentials" hidden>
+      <div class="receipt-row">
+        <div>Booking reference<code id="reference"></code></div>
+        <button class="copy" data-copy="reference" aria-label="Copy reference">{{ icon("copy",18) }}</button>
+      </div>
+      <div class="receipt-row">
+        <div>Cancellation code<code id="private-code"></code></div>
+        <button class="copy" data-copy="private-code" aria-label="Copy cancellation code">{{ icon("copy",18) }}</button>
+      </div>
+      <span role="status" id="copy-status"></span>
+    </div>
+    <p class="error" role="alert" id="booking-error" hidden></p>
+    <div class="request-id" hidden>Request ID <code></code></div>
+    <button class="primary" id="confirm">Confirm booking</button>
+    <button class="primary" id="accept-alternative" hidden></button>
+    <button class="primary" id="done" hidden>Back to seats</button>
+  </dialog>
+  <dialog id="cancel-dialog" aria-labelledby="cancel-title">
+    <button class="close" aria-label="Close cancellation">{{ icon("close") }}</button>
+    <div class="dialog-mark">{{ icon("ticket",24) }}</div>
+    <h2 id="cancel-title" aria-live="polite">Cancel a booking</h2>
+    <form id="cancel-form" method="post" action="/bookings" autocomplete="off">
+      <p>Enter your details to release the seat. You can cancel until your session starts.</p>
+      <label>Booking reference
+        <input name="reference" required maxlength="64" placeholder="SS-…" autocapitalize="characters" spellcheck="false">
+      </label>
+      <label>Cancellation code
+        <input type="password" name="code" required maxlength="64" autocomplete="off" placeholder="Your private code">
+      </label>
+      <p class="error" id="cancel-error" role="alert" hidden></p>
+      <button class="primary release" type="submit">Confirm cancellation</button>
+    </form>
+    <div id="cancel-success" hidden>
+      <p id="cancel-result"></p>
+      <button class="primary">Back to seats</button>
+    </div>
+    <div class="request-id" hidden>Request ID <code></code></div>
+  </dialog>
+</body>
+</html>

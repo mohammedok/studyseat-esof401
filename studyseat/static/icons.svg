@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <g id="ticket"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z"/><path d="M15 5v2m0 4v2m0 4v2"/></g>
+  <g id="copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5q0-2 2-2h9"/></g>
+  <g id="pin"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></g>
+  <g id="help"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.4 1-2 1.1-2 2.6m0 3h.01"/></g>
+  <g id="calendar"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7.6 14h.1M12 14h.1m4.3 0h.1M7.6 17.5h.1m4.3 0h.1"/></g>
+  <g id="clock"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></g>
+  <g id="grid"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g>
+  <g id="down"><path d="m6 9 6 6 6-6"/></g>
+  <g id="map"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></g>
+  <g id="list"><path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3"/></g>
+  <g id="power"><path d="M13.5 2 4.7 13h6.1L10 22l9.3-12h-6.8Z" fill="currentColor"/></g>
+  <g id="plug"><path d="M8 7V2m8 5V2M5 7h14M6 7v4a6 6 0 0 0 12 0V7m-6 10v5"/></g>
+  <g id="headphones"><path d="M3 15v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></g>
+  <g id="book"><path d="M2 4q6-2 10 2 4-4 10-2v15q-6-2-10 2-4-4-10-2ZM12 6v15"/></g>
+  <g id="people"><circle cx="9" cy="8" r="4"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m0-16a4 4 0 0 1 0 8m2 2.5q4 1 4 5.5"/></g>
+  <g id="arrow"><path d="M12 21V3m-7 7 7-7 7 7"/></g>
+  <g id="close"><path d="m6 6 12 12M6 18 18 6"/></g>
+  <g id="sparkles"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Zm9-2v6m-3-3h6"/></g>
+  <g id="check"><path d="m4 12 5 5L20 6"/></g>
+  <g id="chair"><path d="M6 12V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6M5 17v4m14-4v4M5 12h14a2.5 2.5 0 0 1 0 5H5a2.5 2.5 0 0 1 0-5Z"/></g>
+  <g id="info"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9h.01"/></g>
+</svg>

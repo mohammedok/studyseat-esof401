@@ -1,0 +1,1 @@
+"""StudySeat library seat finder."""
